@@ -1,0 +1,201 @@
+/**
+ * Zentrale Inhalte & Konfiguration für die FlexFix-Website.
+ * Texte hier pflegen – die Komponenten sind rein präsentativ.
+ */
+
+export const site = {
+  name: "FlexFix",
+  /** Einzelunternehmen – kein GmbH-Zusatz zulässig. */
+  legalName: "FlexFix Umzug & Montage",
+  legalForm: "Einzelunternehmen",
+  owner: "Thomas Hernandez",
+  slogan: "Flexibel Umzug & Montage",
+  description:
+    "FlexFix ist Ihr Umzugs- & Montageservice im Siegerland: professionelle Privatumzüge, fachgerechte Möbel- & Küchenmontage und sichere Transporte in Siegen, Netphen, Kreuztal, Betzdorf, Olpe und Umgebung – transparent und zum garantierten Festpreis.",
+  url: "https://www.flexfix.de",
+  phoneDisplay: "0160 813 03 50",
+  phoneHref: "tel:+491608130350",
+  email: "flexflix2026@gmail.com",
+  address: {
+    street: "Kölner Straße 46",
+    postalCode: "57555",
+    city: "Mudersbach",
+    region: "Rheinland-Pfalz",
+    country: "DE",
+  },
+  areaServed: "Siegerland & Umgebung",
+  openingHours: "Mo–Sa 07:00–20:00 Uhr",
+} as const;
+
+export type IconName =
+  | "truck"
+  | "tools"
+  | "box"
+  | "thumb"
+  | "clock"
+  | "phone"
+  | "check"
+  | "arrow"
+  | "sparkle"
+  | "route"
+  | "headset";
+
+/** Absolute Anker (mit "/"), damit die Navigation auch auf Unterseiten funktioniert. */
+export const nav: { label: string; href: string; icon?: IconName }[] = [
+  { label: "Vorteile", href: "/#vorteile" },
+  { label: "Leistungen", href: "/#leistungen" },
+  { label: "Einsatzgebiete", href: "/#einsatzgebiete" },
+  { label: "FAQ", href: "/#faq" },
+];
+
+/** Rechtliche Seiten (Footer). */
+export const legalNav: { label: string; href: string }[] = [
+  { label: "Impressum", href: "/impressum" },
+  { label: "Datenschutz", href: "/datenschutz" },
+];
+
+/**
+ * Einsatzgebiet für Umzug UND Montage: Siegerland & Umgebung.
+ * Reihenfolge = Relevanz (Standort & Kerngebiet zuerst) – wird für Seitentexte,
+ * Standort-Keywords und das LocalBusiness-Schema (areaServed) verwendet.
+ */
+export const areas = [
+  "Siegen",
+  "Mudersbach",
+  "Kirchen (Sieg)",
+  "Betzdorf",
+  "Brachbach",
+  "Niederfischbach",
+  "Herdorf",
+  "Daaden",
+  "Wissen",
+  "Netphen",
+  "Kreuztal",
+  "Hilchenbach",
+  "Freudenberg",
+  "Wilnsdorf",
+  "Burbach",
+  "Neunkirchen",
+  "Bad Berleburg",
+  "Bad Laasphe",
+  "Erndtebrück",
+  "Olpe",
+  "Wenden",
+  "Drolshagen",
+  "Haiger",
+  "Dillenburg",
+] as const;
+
+/** Feature-Chips im Hero */
+export const heroFeatures: { label: string; icon: IconName }[] = [
+  { label: "Profi Umzüge", icon: "truck" },
+  { label: "Möbelmontage", icon: "tools" },
+  { label: "Sicherer Transport", icon: "box" },
+  { label: "Siegerland & Umgebung", icon: "route" },
+  { label: "Festpreis Garantie", icon: "thumb" },
+  { label: "Express Termin", icon: "clock" },
+];
+
+export const benefits: { title: string; text: string; icon: IconName }[] = [
+  {
+    title: "Garantierter Festpreis",
+    text: "Sie erhalten vorab ein transparentes Angebot. Keine versteckten Kosten, keine bösen Überraschungen am Umzugstag.",
+    icon: "thumb",
+  },
+  {
+    title: "Zuhause im Siegerland",
+    text: "Von Mudersbach aus in Siegen, Kirchen, Betzdorf, Netphen, Kreuztal und Olpe unterwegs – kurze Anfahrtswege bedeuten faire Preise und flexible Termine.",
+    icon: "route",
+  },
+  {
+    title: "Erfahrene Profis",
+    text: "Geschulte Möbelpacker und Monteure packen mit an – sorgfältig, schnell und mit dem richtigen Equipment.",
+    icon: "tools",
+  },
+  {
+    title: "Express-Termine",
+    text: "Kurzfristiger Umzug? Wir reagieren flexibel und finden auch bei knappen Fristen einen passenden Termin.",
+    icon: "clock",
+  },
+  {
+    title: "Umzug & Montage in einer Hand",
+    text: "Transport, Möbelmontage und Auspackservice kommen aus einem Team – Sie brauchen nur einen Ansprechpartner.",
+    icon: "sparkle",
+  },
+  {
+    title: "Persönliche Beratung",
+    text: "Ein fester Ansprechpartner begleitet Sie von der Planung bis zum letzten Karton.",
+    icon: "headset",
+  },
+];
+
+export const services: {
+  title: string;
+  text: string;
+  icon: IconName;
+  points: string[];
+}[] = [
+  {
+    title: "Privatumzüge",
+    text: "Vom Single-Apartment bis zum Familienhaus – wir organisieren Ihren kompletten Umzug im Siegerland und darüber hinaus.",
+    icon: "truck",
+    points: ["Möbel de- & remontieren", "Küchenaus- & -einbau", "Verpackungsmaterial inklusive"],
+  },
+  {
+    title: "Möbelmontage",
+    text: "Fachgerechter Auf- und Abbau Ihrer Möbel im ganzen Siegerland – auch für Küchen und komplexe Schranksysteme, mit oder ohne Umzug.",
+    icon: "tools",
+    points: ["Küchenmontage", "Schrank- & Bettsysteme", "Herstellerübergreifend"],
+  },
+  {
+    title: "Transporte",
+    text: "Einzelstücke, Sperrgut oder komplette Ladungen – sicher verzurrt und pünktlich geliefert.",
+    icon: "route",
+    points: ["Sperrgut & Einzelstücke", "Termingerecht", "Regional & überregional"],
+  },
+  {
+    title: "Ein- & Auspackservice",
+    text: "Auf Wunsch packen wir für Sie ein und aus – inklusive Entsorgung des Verpackungsmaterials.",
+    icon: "sparkle",
+    points: ["Einpacken", "Auspacken & einräumen", "Entsorgung"],
+  },
+];
+
+/** Kennzahlen-Kacheln (bewusst ohne Bewertungen – die sammeln wir noch). */
+export const facts: { value: string; label: string }[] = [
+  { value: "100+", label: "erfolgreiche Umzüge" },
+  { value: "24 Std.", label: "Angebot & Rückmeldung" },
+  { value: "Siegerland", label: "& Umgebung im Einsatz" },
+  { value: "Festpreis", label: "ohne versteckte Kosten" },
+];
+
+export const faqs: { q: string; a: string }[] = [
+  {
+    q: "Wie erhalte ich ein verbindliches Angebot?",
+    a: "Am schnellsten über unser Kontaktformular oder telefonisch. Für einen exakten Festpreis vereinbaren wir bei größeren Umzügen eine kostenlose Besichtigung – vor Ort im Siegerland oder per Video.",
+  },
+  {
+    q: "Was kostet ein Umzug im Siegerland?",
+    a: "Der Preis richtet sich nach Wohnungsgröße, Entfernung, Etage und den gewünschten Zusatzleistungen. Sie erhalten von uns immer ein individuelles Festpreis-Angebot – kostenlos, unverbindlich und in der Regel innerhalb von 24 Stunden.",
+  },
+  {
+    q: "Sind im Festpreis wirklich alle Kosten enthalten?",
+    a: "Der genannte Festpreis umfasst An- und Abfahrt, Personal, Fahrzeug und die vereinbarten Leistungen. Zusatzleistungen wie Ein-/Auspackservice weisen wir transparent separat aus.",
+  },
+  {
+    q: "Übernehmt ihr auch die Möbelmontage?",
+    a: "Selbstverständlich. Wir de- und remontieren Ihre Möbel fachgerecht – inklusive Küchen und komplexer Schranksysteme, herstellerübergreifend.",
+  },
+  {
+    q: "Kann ich die Möbelmontage auch ohne Umzug buchen?",
+    a: "Ja. Möbelaufbau, Küchenmontage und Schranksysteme buchen Sie auch einzeln – im gesamten Siegerland, im Kreis Altenkirchen und im Kreis Olpe. Sagen Sie uns einfach, was aufgebaut oder abgebaut werden soll.",
+  },
+  {
+    q: "Wie kurzfristig ist ein Umzug möglich?",
+    a: "Dank flexibler Kapazitäten bieten wir auch Express-Termine an. Melden Sie sich einfach – wir finden in der Regel schnell eine Lösung.",
+  },
+  {
+    q: "In welchen Regionen seid ihr tätig?",
+    a: "Umzug und Montage bieten wir im gesamten Siegerland und Umgebung an: von unserem Standort Mudersbach über Kirchen, Betzdorf, Herdorf und Wissen bis Siegen, Netphen, Kreuztal, Hilchenbach, Freudenberg, Wilnsdorf, Burbach und Neunkirchen, dazu Wittgenstein, der Kreis Olpe und das angrenzende Mittelhessen. Umzüge aus der Region heraus übernehmen wir auf Anfrage.",
+  },
+];
