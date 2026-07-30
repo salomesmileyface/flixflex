@@ -20,9 +20,7 @@ export function Hero() {
 
           {/* Headline */}
           <h1 className="mt-7 animate-fade-up font-display text-[8.5vw] font-extrabold uppercase leading-[0.95] tracking-tight text-cream sm:text-5xl md:text-6xl lg:text-7xl">
-            Umzug &amp; Möbelmontage
-            <br />
-            <span className="text-gold-gradient">im Siegerland</span>
+            Umzug &amp; <span className="text-gold-gradient">Möbelmontage</span>
           </h1>
 
           {/* Subline */}

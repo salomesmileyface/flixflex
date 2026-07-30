@@ -13,8 +13,8 @@ export const site = {
   description:
     "FlexFix ist Ihr Umzugs- & Montageservice im Siegerland: professionelle Privatumzüge, fachgerechte Möbel- & Küchenmontage und sichere Transporte in Siegen, Netphen, Kreuztal, Betzdorf, Olpe und Umgebung – transparent und zum garantierten Festpreis.",
   url: "https://www.flexfix.de",
-  phoneDisplay: "0160 813 03 50",
-  phoneHref: "tel:+491608130350",
+  phoneDisplay: "0151 11064481",
+  phoneHref: "tel:+4915111064481",
   email: "flexflix2026@gmail.com",
   address: {
     street: "Kölner Straße 46",
