@@ -1,8 +1,13 @@
 import { SectionHeading } from "./SectionHeading";
 import { Icon } from "./Icon";
-import { services } from "@/lib/content";
+import { ServicesGrid } from "./ServicesGrid";
+import { getGallery } from "@/lib/gallery";
 
 export function Services() {
+  // Server-Komponente: liest die Bildordner beim Bauen und reicht
+  // nur die fertige Liste an die Client-Komponente weiter.
+  const gallery = getGallery();
+
   return (
     <section
       id="leistungen"
@@ -16,34 +21,7 @@ export function Services() {
           text="Von der Planung über den Transport bis zur Montage – FlexFix übernimmt jeden Schritt Ihres Umzugs im Siegerland."
         />
 
-        <div className="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-2">
-          {services.map((s) => (
-            <article
-              key={s.title}
-              className="group flex flex-col rounded-2xl border border-hairline bg-surface/50 p-6 transition-all hover:-translate-y-1 hover:border-gold-600/50 hover:bg-surface"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold-gradient text-ink shadow-[0_6px_18px_-8px_rgba(244,197,24,0.7)]">
-                  <Icon name={s.icon} className="h-5 w-5" />
-                </span>
-                <h3 className="font-display text-lg font-bold text-cream">
-                  {s.title}
-                </h3>
-              </div>
-
-              <p className="mt-4 text-sm leading-relaxed text-muted">{s.text}</p>
-
-              <ul className="mt-5 space-y-2 border-t border-hairline pt-5">
-                {s.points.map((p) => (
-                  <li key={p} className="flex items-center gap-2 text-sm text-cream/90">
-                    <Icon name="check" className="h-4 w-4 shrink-0 text-gold" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        <ServicesGrid gallery={gallery} />
 
         <div className="mt-12 text-center">
           <a

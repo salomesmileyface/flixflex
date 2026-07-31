@@ -79,6 +79,19 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M19 19a4 4 0 0 1-4 3h-2" />
     </>
   ),
+  image: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.4" />
+      <circle cx="8.5" cy="10" r="1.4" />
+      <path d="m4 17 4.5-4.5 3 3L15 11l5 5" />
+    </>
+  ),
+  close: (
+    <>
+      <path d="M6 6l12 12" />
+      <path d="M18 6 6 18" />
+    </>
+  ),
 };
 
 /** Icons, die als Fläche (fill) statt Kontur wirken sollen. */

@@ -1,0 +1,42 @@
+FOTOS VON UMZUEGEN
+==================
+
+Bilder einfach in diesen Ordner legen - fertig. Sie erscheinen dann
+automatisch im Reiter "Umzuege" der Galerie.
+
+Erlaubte Formate: .jpg  .jpeg  .png  .webp
+
+
+DATEINAMEN
+----------
+
+Der Dateiname wird zum Bildtext fuer Screenreader und die Google-
+Bildersuche. Also beschreibend benennen, Woerter mit Bindestrich
+trennen, Nummer vorweg fuer die Reihenfolge:
+
+  01-umzug-siegen.jpg          ->  "Umzug Siegen"
+  02-transporter-beladen.jpg   ->  "Transporter Beladen"
+
+KEINE Umlaute im Dateinamen - stattdessen ue, oe, ae schreiben:
+
+  03-kuechenmontage.jpg        ->  "Kuechenmontage"
+
+Bekannte Woerter wie kueche, moebel, schraenke oder buero bekommen
+ihre Umlaute automatisch zurueck.
+
+
+BILDGROESSE
+-----------
+
+Handyfotos vorher auf etwa 2000 Pixel Breite verkleinern. Die Website
+erzeugt daraus selbst alle noetigen Groessen. Unverkleinerte Fotos mit
+5-8 MB blaehen das Projekt dauerhaft auf.
+
+
+WICHTIG
+-------
+
+Auf Fotos aus Kundenwohnungen braucht es die Einwilligung der Kundschaft.
+Gesichter, Namensschilder und Kennzeichen besser vermeiden.
+
+Diese Datei stoert nicht - sie wird von der Galerie ignoriert.

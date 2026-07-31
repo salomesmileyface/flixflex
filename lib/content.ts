@@ -38,7 +38,22 @@ export type IconName =
   | "arrow"
   | "sparkle"
   | "route"
-  | "headset";
+  | "headset"
+  | "image"
+  | "close";
+
+/**
+ * Galerie-Kategorien. Reihenfolge bestimmt die Reiter im Overlay.
+ * Bilder liegen unter public/galerie/<id>/ – eingelesen in lib/gallery.ts.
+ * Typ und Beschriftungen stehen hier, weil beide Seiten (Server & Client)
+ * sie brauchen und diese Datei frei von Node-Abhängigkeiten ist.
+ */
+export type GalleryCategory = "umzug" | "montage";
+
+export const galleryCategories: { id: GalleryCategory; label: string }[] = [
+  { id: "umzug", label: "Umzüge" },
+  { id: "montage", label: "Möbelmontage" },
+];
 
 /** Absolute Anker (mit "/"), damit die Navigation auch auf Unterseiten funktioniert. */
 export const nav: { label: string; href: string; icon?: IconName }[] = [
@@ -134,30 +149,36 @@ export const services: {
   text: string;
   icon: IconName;
   points: string[];
+  /** Welche Bilder der "Fotos ansehen"-Link zeigt. Ohne Angabe: kein Link. */
+  gallery?: GalleryCategory;
 }[] = [
   {
     title: "Privatumzüge",
     text: "Vom Single-Apartment bis zum Familienhaus – wir organisieren Ihren kompletten Umzug im Siegerland und darüber hinaus.",
     icon: "truck",
     points: ["Möbel de- & remontieren", "Küchenaus- & -einbau", "Verpackungsmaterial inklusive"],
+    gallery: "umzug",
   },
   {
     title: "Möbelmontage",
     text: "Fachgerechter Auf- und Abbau Ihrer Möbel im ganzen Siegerland – auch für Küchen und komplexe Schranksysteme, mit oder ohne Umzug.",
     icon: "tools",
     points: ["Küchenmontage", "Schrank- & Bettsysteme", "Herstellerübergreifend"],
+    gallery: "montage",
   },
   {
     title: "Transporte",
     text: "Einzelstücke, Sperrgut oder komplette Ladungen – sicher verzurrt und pünktlich geliefert.",
     icon: "route",
     points: ["Sperrgut & Einzelstücke", "Termingerecht", "Regional & überregional"],
+    gallery: "umzug",
   },
   {
     title: "Ein- & Auspackservice",
     text: "Auf Wunsch packen wir für Sie ein und aus – inklusive Entsorgung des Verpackungsmaterials.",
     icon: "sparkle",
     points: ["Einpacken", "Auspacken & einräumen", "Entsorgung"],
+    gallery: "umzug",
   },
 ];
 
