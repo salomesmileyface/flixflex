@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
-import { areas, legalNav, nav, services, site } from "@/lib/content";
+import { areas, legalNav, services, site, visibleNav } from "@/lib/content";
+import { getGallery, hasGalleryImages } from "@/lib/gallery";
 
 export function Footer() {
   const year = 2026; // Build-Zeit-Konstante; bei Bedarf dynamisch ersetzen
+
+  // Server-Komponente: kann den Bildbestand direkt prüfen.
+  const items = visibleNav(hasGalleryImages(getGallery()));
 
   return (
     <footer className="border-t border-hairline bg-ink-soft/70">
@@ -29,7 +33,7 @@ export function Footer() {
           <nav aria-label="Footer-Navigation">
             <h2 className="text-sm font-bold text-cream">Navigation</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {nav.map((n) => (
+              {items.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className="text-muted hover:text-gold">
                     {n.label}

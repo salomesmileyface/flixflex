@@ -83,3 +83,10 @@ export function getGallery(): Record<GalleryCategory, GalleryImage[]> {
     galleryCategories.map((c) => [c.id, readCategory(c.id)])
   ) as Record<GalleryCategory, GalleryImage[]>;
 }
+
+/** Liegt überhaupt ein Foto vor? Steuert Abschnitt und Navigationspunkt. */
+export function hasGalleryImages(
+  gallery: Record<GalleryCategory, GalleryImage[]>
+): boolean {
+  return galleryCategories.some((c) => gallery[c.id].length > 0);
+}

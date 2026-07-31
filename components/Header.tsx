@@ -4,11 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
-import { nav, site } from "@/lib/content";
+import { site, visibleNav } from "@/lib/content";
 
-export function Header() {
+export function Header({ hasGallery = false }: { hasGallery?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // Galerie-Punkt nur zeigen, wenn der Abschnitt auch existiert.
+  const items = visibleNav(hasGallery);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -43,7 +46,7 @@ export function Header() {
 
         {/* Desktop-Navigation */}
         <ul className="hidden items-center gap-1 lg:flex">
-          {nav.map((item) => (
+          {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
@@ -113,7 +116,7 @@ export function Header() {
         className={`lg:hidden ${open ? "block" : "hidden"} border-t border-hairline bg-ink/95 backdrop-blur-md`}
       >
         <ul className="container-x flex flex-col py-4">
-          {nav.map((item) => (
+          {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}

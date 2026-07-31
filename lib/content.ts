@@ -55,13 +55,34 @@ export const galleryCategories: { id: GalleryCategory; label: string }[] = [
   { id: "montage", label: "Möbelmontage" },
 ];
 
-/** Absolute Anker (mit "/"), damit die Navigation auch auf Unterseiten funktioniert. */
-export const nav: { label: string; href: string; icon?: IconName }[] = [
+/**
+ * Anker je Reiter der Galerie. Die Leistungskarten verlinken darauf, der
+ * Browser springt zum Reiter und die Galerie stellt ihn ein.
+ * Steht hier, damit auch Server-Komponenten die Kennung bilden können.
+ */
+export const galleryTabId = (c: GalleryCategory) => `fertige-auftraege-${c}`;
+
+/**
+ * Absolute Anker (mit "/"), damit die Navigation auch auf Unterseiten funktioniert.
+ * "Fertige Aufträge" trägt `needsGallery` und wird ausgeblendet, solange keine
+ * Fotos hinterlegt sind – sonst zeigte der Punkt auf einen fehlenden Abschnitt.
+ */
+export const nav: {
+  label: string;
+  href: string;
+  icon?: IconName;
+  needsGallery?: boolean;
+}[] = [
   { label: "Vorteile", href: "/#vorteile" },
   { label: "Leistungen", href: "/#leistungen" },
+  { label: "Fertige Aufträge", href: "/#fertige-auftraege", needsGallery: true },
   { label: "Einsatzgebiete", href: "/#einsatzgebiete" },
   { label: "FAQ", href: "/#faq" },
 ];
+
+/** Punkte, deren Ziel es auch wirklich gibt – für Kopf- und Fußzeile. */
+export const visibleNav = (hasGallery: boolean) =>
+  nav.filter((item) => !item.needsGallery || hasGallery);
 
 /** Rechtliche Seiten (Footer). */
 export const legalNav: { label: string; href: string }[] = [

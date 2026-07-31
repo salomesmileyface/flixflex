@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { getGallery, hasGalleryImages } from "@/lib/gallery";
 
 /** Gemeinsames Layout für Impressum & Datenschutz (Lesetypografie, dunkles Theme). */
 export function LegalPage({
@@ -16,7 +17,8 @@ export function LegalPage({
 }) {
   return (
     <>
-      <Header />
+      {/* Navigation zeigt hier dieselben Punkte wie auf der Startseite. */}
+      <Header hasGallery={hasGalleryImages(getGallery())} />
       <main id="main" className="pt-28 pb-20 sm:pt-36 sm:pb-28">
         <div className="container-x">
           <div className="mx-auto max-w-3xl">
