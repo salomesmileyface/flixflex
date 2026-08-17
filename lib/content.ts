@@ -8,13 +8,13 @@ export const site = {
   /** Einzelunternehmen – kein GmbH-Zusatz zulässig. */
   legalName: "FlexFix Umzug & Montage",
   legalForm: "Einzelunternehmen",
-  owner: "Thomas Hernandez",
+  owner: "Merlen Alhayek",
   slogan: "Flexibel Umzug & Montage",
   description:
     "FlexFix ist Ihr Umzugs- & Montageservice im Siegerland: professionelle Privatumzüge, fachgerechte Möbel- & Küchenmontage und sichere Transporte in Siegen, Netphen, Kreuztal, Betzdorf, Olpe und Umgebung – transparent und zum garantierten Festpreis.",
   url: "https://www.flexfix.de",
-  phoneDisplay: "0151 11064481",
-  phoneHref: "tel:+4915111064481",
+  phoneDisplay: "0173 8533557",
+  phoneHref: "tel:+491738533557",
   email: "flexflix2026@gmail.com",
   address: {
     street: "Kölner Straße 46",
