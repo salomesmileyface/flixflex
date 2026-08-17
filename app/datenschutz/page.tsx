@@ -44,21 +44,31 @@ export default function DatenschutzPage() {
       </LegalSection>
 
       <LegalSection title="2. Hosting und Server-Logfiles">
+        {/* AVV Vercel: https://vercel.com/legal/dpa – gilt automatisch mit Abschluss
+            des Nutzungsvertrags, keine Unterschrift nötig. DPF-Zertifizierung:
+            https://vercel.com/kb/guide/is-vercel-certified-under-dpf */}
         <p>
-          Diese Website wird bei einem externen Dienstleister betrieben, der als
-          Auftragsverarbeiter nach Art. 28 DSGVO für uns tätig ist. Beim Aufruf der
-          Seiten erhebt der Server automatisch Daten, die Ihr Browser übermittelt:
-          IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, übertragene
-          Datenmenge, Referrer-URL sowie Browser- und Betriebssystemtyp.
+          Diese Website wird bei der Vercel Inc., 440 N Barranca Ave #4133, Covina,
+          CA 91723, USA, gehostet. Vercel ist als Auftragsverarbeiter nach Art. 28
+          DSGVO für uns tätig. Beim Aufruf der Seiten erhebt der Server automatisch
+          Daten, die Ihr Browser übermittelt: IP-Adresse, Datum und Uhrzeit des
+          Zugriffs, aufgerufene Seite, übertragene Datenmenge, Referrer-URL sowie
+          Browser- und Betriebssystemtyp.
         </p>
-        {/* TODO: Hosting-Anbieter namentlich ergänzen und einen Auftragsverarbeitungs-
-            vertrag (AVV) abschließen, z. B. Vercel, IONOS, Hetzner o. Ä. */}
         <p>
           Diese Daten sind technisch erforderlich, um die Website auszuliefern, ihre
           Stabilität und Sicherheit zu gewährleisten und Missbrauch aufzuklären.
           Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und
           zuverlässigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Eine Zusammenführung
           dieser Daten mit anderen Datenquellen findet nicht statt.
+        </p>
+        <p>
+          Da Vercel seinen Sitz in den USA hat, können dabei personenbezogene Daten in
+          die USA übermittelt werden. Vercel ist unter dem EU-US Data Privacy Framework
+          zertifiziert; für Übermittlungen an zertifizierte US-Unternehmen besteht ein
+          Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Ergänzend sind im
+          Auftragsverarbeitungsvertrag mit Vercel die Standardvertragsklauseln der
+          EU-Kommission einbezogen.
         </p>
       </LegalSection>
 
@@ -78,9 +88,31 @@ export default function DatenschutzPage() {
           damit wir Sie kontaktieren können; ohne diese Angaben können wir die Anfrage
           nicht bearbeiten.
         </p>
+        {/* AVV: https://web3forms.com/dpa – gilt laut Ziffer „Acceptance" bereits mit
+            der Nutzung, eine Unterschrift ist nicht erforderlich. Gegengezeichnetes
+            Exemplar auf Anfrage über support@web3forms.com.
+            Unterauftragsverarbeiter (Annex 3) bei Änderungen hier nachziehen. */}
         <p>
-          Ihre Daten werden nicht an Dritte weitergegeben. Wir löschen sie, sobald der
-          Zweck entfällt – in der Regel nach Abschluss der Korrespondenz bzw. nach
+          Für den Versand des Formulars setzen wir den Dienst Web3Forms des Anbieters
+          Web3Creative ein. Beim Absenden werden Ihre Eingaben an die Server des
+          Anbieters übertragen und von dort per E-Mail an uns weitergeleitet.
+          Rechtsgrundlage ist unser berechtigtes Interesse an einem zuverlässigen,
+          spamgeschützten Formularversand (Art. 6 Abs. 1 lit. f DSGVO) sowie Art. 6
+          Abs. 1 lit. b DSGVO. Mit dem Anbieter besteht ein Vertrag zur
+          Auftragsverarbeitung nach Art. 28 DSGVO. Als Unterauftragsverarbeiter setzt
+          der Anbieter unter anderem Amazon Web Services, Cloudflare und Hetzner ein.
+        </p>
+        <p>
+          Der Anbieter hat seinen Sitz in Indien. Für Indien besteht kein
+          Angemessenheitsbeschluss der EU-Kommission; die Übermittlung erfolgt daher
+          auf Grundlage der Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2
+          lit. c DSGVO), die Bestandteil des Auftragsverarbeitungsvertrags sind. Wenn
+          Sie eine Übermittlung in ein Drittland vermeiden möchten, erreichen Sie uns
+          jederzeit auch telefonisch oder per E-Mail.
+        </p>
+        <p>
+          Darüber hinaus geben wir Ihre Daten nicht an Dritte weiter. Wir löschen sie,
+          sobald der Zweck entfällt – in der Regel nach Abschluss der Korrespondenz bzw. nach
           vollständiger Abwicklung des Auftrags. Gesetzliche Aufbewahrungsfristen,
           insbesondere handels- und steuerrechtliche Fristen von sechs bzw. zehn
           Jahren, bleiben unberührt.

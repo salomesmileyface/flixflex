@@ -16,6 +16,12 @@ export const site = {
   phoneDisplay: "0173 8533557",
   phoneHref: "tel:+491738533557",
   email: "flexflix2026@gmail.com",
+  /**
+   * Web3Forms-Zugangsschlüssel des Kontaktformulars.
+   * Bewusst öffentlich: Der Schlüssel läuft im Browser und erlaubt
+   * ausschließlich den Versand an die bei Web3Forms hinterlegte Adresse.
+   */
+  web3formsKey: "65a445b3-25c1-4ef7-8ee3-6af2371e0776",
   address: {
     street: "Kölner Straße 46",
     postalCode: "57555",

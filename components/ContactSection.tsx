@@ -5,14 +5,56 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 import { services, site } from "@/lib/content";
 
-export function ContactSection() {
-  const [sent, setSent] = useState(false);
+type Status = "idle" | "sending" | "sent" | "error";
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+export function ContactSection() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    // Demo-Handler: Hier eine echte Anbindung ergänzen –
-    // z. B. POST auf eine Next.js Route Handler / einen E-Mail-Dienst.
-    setSent(true);
+    // Vor dem ersten await greifen – danach ist currentTarget null.
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    // Honeypot: Nur Bots füllen dieses Feld aus. Wir melden Erfolg,
+    // versenden aber nichts.
+    if (formData.get("botcheck")) {
+      form.reset();
+      setStatus("sent");
+      return;
+    }
+
+    formData.append("access_key", site.web3formsKey);
+    formData.append("subject", `Neue Anfrage über ${site.url}`);
+    formData.append("from_name", site.legalName);
+
+    setStatus("sending");
+    setError(null);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json().catch(() => null);
+
+      if (response.ok && data?.success) {
+        form.reset();
+        setStatus("sent");
+      } else {
+        setError(
+          data?.message ??
+            "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+        );
+        setStatus("error");
+      }
+    } catch {
+      setError(
+        "Verbindung fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung – oder rufen Sie uns einfach an."
+      );
+      setStatus("error");
+    }
   }
 
   return (
@@ -84,7 +126,7 @@ export function ContactSection() {
 
           {/* Formular */}
           <div className="rounded-2xl border border-hairline bg-surface/50 p-6 sm:p-8">
-            {sent ? (
+            {status === "sent" ? (
               <div className="flex h-full flex-col items-center justify-center py-10 text-center">
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-gold/12 text-gold">
                   <Icon name="check" className="h-8 w-8" />
@@ -98,19 +140,28 @@ export function ContactSection() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSent(false)}
+                  onClick={() => setStatus("idle")}
                   className="mt-6 text-sm font-semibold text-gold underline-offset-4 hover:underline"
                 >
                   Weitere Anfrage senden
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Honeypot für Web3Forms – für Menschen unsichtbar. */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Name" name="name" autoComplete="name" required />
                   <Field
                     label="Telefon"
-                    name="phone"
+                    name="telefon"
                     type="tel"
                     autoComplete="tel"
                     required
@@ -125,14 +176,14 @@ export function ContactSection() {
                 />
                 <div>
                   <label
-                    htmlFor="service"
+                    htmlFor="leistung"
                     className="mb-1.5 block text-sm font-medium text-cream"
                   >
                     Gewünschte Leistung
                   </label>
                   <select
-                    id="service"
-                    name="service"
+                    id="leistung"
+                    name="leistung"
                     defaultValue={services[0].title}
                     className="w-full rounded-xl border border-hairline bg-ink-soft/70 px-4 py-3 text-sm text-cream focus:border-gold-600 [color-scheme:dark]"
                   >
@@ -147,26 +198,26 @@ export function ContactSection() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field
                     label="Von (PLZ / Ort)"
-                    name="from"
+                    name="von"
                     placeholder="z. B. 57072 Siegen"
                   />
                   <Field
                     label="Nach (PLZ / Ort)"
-                    name="to"
+                    name="nach"
                     placeholder="z. B. 57250 Netphen"
                   />
                 </div>
-                <Field label="Wunschtermin" name="date" type="date" />
+                <Field label="Wunschtermin" name="wunschtermin" type="date" />
                 <div>
                   <label
-                    htmlFor="message"
+                    htmlFor="nachricht"
                     className="mb-1.5 block text-sm font-medium text-cream"
                   >
                     Nachricht
                   </label>
                   <textarea
-                    id="message"
-                    name="message"
+                    id="nachricht"
+                    name="nachricht"
                     rows={3}
                     placeholder="Wohnungsgröße, Etage, Besonderheiten …"
                     className="w-full rounded-xl border border-hairline bg-ink-soft/70 px-4 py-3 text-sm text-cream placeholder:text-faint focus:border-gold-600"
@@ -176,13 +227,15 @@ export function ContactSection() {
                 <label className="flex items-start gap-2.5 text-xs text-muted">
                   <input
                     type="checkbox"
+                    name="datenschutz"
+                    value="Zugestimmt"
                     required
                     className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-gold)]"
                   />
                   <span>
                     Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage
-                    verwendet werden. Es erfolgt keine Weitergabe an Dritte. Weitere
-                    Informationen in der{" "}
+                    verwendet und dafür über unseren Dienstleister Web3Forms
+                    übermittelt werden. Weitere Informationen in der{" "}
                     <Link
                       href="/datenschutz"
                       className="font-semibold text-gold underline-offset-2 hover:underline"
@@ -193,13 +246,33 @@ export function ContactSection() {
                   </span>
                 </label>
 
+                {status === "error" && error && (
+                  <p
+                    role="alert"
+                    className="flex items-start gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+                  >
+                    <Icon name="close" className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>
+                      {error} Alternativ erreichen Sie uns unter{" "}
+                      <a
+                        href={site.phoneHref}
+                        className="font-semibold underline underline-offset-2"
+                      >
+                        {site.phoneDisplay}
+                      </a>
+                      .
+                    </span>
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-gold-gradient px-6 py-4 text-sm font-bold uppercase tracking-wide text-ink shadow-[0_10px_30px_-8px_rgba(244,197,24,0.6)] transition-transform hover:-translate-y-0.5"
+                  disabled={status === "sending"}
+                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-gold-gradient px-6 py-4 text-sm font-bold uppercase tracking-wide text-ink shadow-[0_10px_30px_-8px_rgba(244,197,24,0.6)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
-                  Angebot anfordern
+                  {status === "sending" ? "Wird gesendet …" : "Angebot anfordern"}
                   <Icon
-                    name="arrow"
+                    name={status === "sending" ? "clock" : "arrow"}
                     className="h-4 w-4 transition-transform group-hover:translate-x-1"
                   />
                 </button>
