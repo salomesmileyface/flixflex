@@ -15,7 +15,7 @@ export const site = {
   url: "https://www.flexfix.de",
   phoneDisplay: "0173 8533557",
   phoneHref: "tel:+491738533557",
-  email: "flexfix2026@gmail.com",
+  email: "info@flex-fix.de",
   /**
    * Web3Forms-Zugangsschlüssel des Kontaktformulars.
    * Bewusst öffentlich: Der Schlüssel läuft im Browser und erlaubt
